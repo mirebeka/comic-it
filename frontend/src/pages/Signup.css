@@ -1,0 +1,230 @@
+
+.signup-wrapper {
+  position: relative;                      /* overlay a tartalomhoz igazodik */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1vh;
+  color: #000;
+  margin-right: 3%;
+}
+
+.signup-title {
+  font-family: 'Bangers', 'Comic Sans MS', cursive;
+  font-size: clamp(24px, 9vw, 38px);
+  color: red;
+  -webkit-text-stroke: 1px #000;
+  text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000;
+  text-align: center;
+  margin-top: 5rem;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+/* Info / error dobozok (egyformán, mint a loginben) */
+.signup-notice,
+.signup-error {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 2px solid #111;
+  border-radius: 12px;
+  font-weight: 800;
+}
+.signup-notice { background: #fffbe6; }
+.signup-error  { background: #ffeaea; }
+
+/* ---------- Form ---------- */
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: clamp(280px, 80vw, 400px);
+}
+
+.signup-form input[type="email"],
+.signup-form input[type="text"],
+.signup-form input[type="password"] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 2px solid #000;
+  outline: none;
+  font-family: inherit;
+}
+
+/* Szépített checkbox */
+.signup-form input[type="checkbox"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #000;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+}
+.signup-form input[type="checkbox"]::after {
+  content: '✔';
+  font-weight: 700;
+  color: #000;
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  display: none;
+}
+.signup-form input[type="checkbox"]:checked::after { display: block; }
+
+.terms-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-weight: bold;
+  font-size: 1.2rem;
+  font-family: 'Bangers', 'Comic Sans MS', cursive;
+}
+
+.terms-link {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: #000;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color .2s;
+}
+.terms-link:hover { color: #d32f2f; }
+
+/* A halvány háttér a tartalmi rész felett (header+sidebar offset) */
+.terms-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% - 180px);
+  height: calc(100% - 120px);
+  margin-left: 180px;
+  margin-top: 120px;
+  background: rgba(0, 0, 0, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  backdrop-filter: blur(2px);
+}
+
+/* A kártya: kényelmes belső margó, visszafogottabb border, „comic” árnyék */
+.terms-modal {
+  position: relative;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 14px;
+  box-shadow: 0 10px 0 rgba(0,0,0,0.22);
+  width: clamp(520px, 60vw, 860px);
+  max-height: 72vh;                 /* hogy biztosan ne lógjon ki */
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* fej - törzs (görget) - láb */
+  gap: 14px;
+  padding: 18px 20px 16px 20px;
+  font-family: 'Comic Neue', 'Comic Sans MS', sans-serif;
+}
+
+/* Fejléc: cím + pici „×” egy sorban */
+.terms-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #111;
+}
+.terms-head h2 {
+  margin: 0;
+  font-family: 'Bangers', 'Comic Sans MS', cursive;
+  font-size: clamp(20px, 2.2vw, 28px);
+  letter-spacing: 1px;
+}
+.terms-close {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 50%;
+  line-height: 24px;
+  text-align: center;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform .08s;
+}
+.terms-close:hover { transform: scale(1.06); }
+
+/* Törzs: gördülő tartalom kellemes sortávval */
+.terms-body {
+  padding-right: 6px;
+  overflow: auto;
+  line-height: 1.45;
+  color: #222;
+}
+.terms-list {
+  margin: 0;
+  padding-left: 1.2rem; /* számozott lista beljebb */
+}
+.terms-list li {
+  margin: 0 0 12px 0;
+}
+
+/* Akciógombsáv: letapad az aljára */
+.terms-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 2px solid #111;
+}
+
+/* Finom scrollbar csak a modál törzsére (WebKit) */
+.terms-body::-webkit-scrollbar { width: 10px; }
+.terms-body::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border: 2px solid #fff;
+  border-radius: 10px;
+}
+.terms-body::-webkit-scrollbar-track { background: transparent; }
+
+
+
+.modal-title {
+  margin: 0 0 8px;
+  font-weight: 800;
+  font-size: 20px;
+  text-align: center;
+}
+
+/* a T&C lista tördelése */
+.terms-list {
+  margin: 8px 0 16px;
+  padding-left: 1.25rem;
+}
+.terms-list li { margin: 6px 0; }
+
+/* akciósor: egyetlen gomb középre */
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+/* a “terms & conditions” link a közös linklike-ra támaszkodik */
+.terms-label .linklike { font-weight: 700; }

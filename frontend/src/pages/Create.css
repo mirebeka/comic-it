@@ -1,0 +1,170 @@
+.create-wrap {
+  padding: 24px 16px;
+}
+
+.create-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.create-left,
+.create-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input {
+  min-width: 240px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 2px solid #222;
+  border-radius: 12px;
+  outline: none;
+  background: #fff;
+}
+
+.input:focus {
+  box-shadow: 0 0 0 3px rgba(0,0,0,.1);
+}
+
+.input-search {
+  min-width: 180px;
+}
+
+.count-badge {
+  min-width: 28px;
+  padding: 4px 10px;
+  text-align: center;
+  border: 2px solid #222;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 600;
+}
+
+.comic-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.comic-item {
+  background: #a1a6b5;        /* tompább, világosszürke */
+  border: 2px solid #222;
+  border-radius: 12px;        /* kicsit kisebb lekerekítés */
+  padding: 8px 12px;          /* kisebb belső margó */
+  margin-bottom: 8px;         /* kevesebb távolság a kártyák között */
+  box-shadow: 2px 2px 0 #222; /* enyhébb árnyék */
+  font-size: 0.95rem;         /* kicsit kisebb szöveg */
+}
+
+.comic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.comic-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 240px;
+}
+
+
+
+.comic-title {
+  font-weight: 700;
+}
+
+.comic-date {
+  opacity: 0.6;
+  font-size: 0.8rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+.input-edit {
+  padding: 4px 8px;        /* kisebb belső margó */
+  font-size: 0.85rem;      /* kisebb szöveg */
+  min-width: 130px;        /* rövidebb input */
+  border-radius: 6px;
+}
+
+.empty-state {
+  text-align: center;
+  opacity: 0.7;
+  padding: 16px;
+  border: 2px dashed #222;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.5);
+}
+
+
+.create-buttons{
+  display: inline-block;
+  text-decoration: none;
+  border: 3px solid black;
+  font-weight: 700;
+  font-family: 'Bangers', 'Comic Sans MS', sans-serif;
+  border-radius: 42px;
+  font-size: 18px;
+  padding: 6px 16px;
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
+  color: #000;
+  transition: transform 0.1s;
+}
+
+
+
+.create-buttons.delete{
+    background-color: #f12323;
+}
+
+.create-buttons.cancel{
+    background-color: #f12323;
+}
+
+.create-buttons.save{
+    background-color: #f1c40f
+}
+
+.create-buttons.add {
+  background-color: #f1c40f;
+  color: black;
+  margin-top: 14px;
+}
+.create-buttons.rename {
+  background-color: #bdb6a7;
+  color: black;
+}
+.create-buttons.open {
+  background-color: #f1c40f;
+  color: #000;
+}
+.create-buttons.back {
+  background-color: #eee;
+  color: #111;
+  border-color: #111;
+}
+
+
+.input-error {
+  border-color: #f12323 !important;
+  box-shadow: 0 0 0 3px rgba(241,35,35,0.18);
+}

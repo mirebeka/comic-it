@@ -1,0 +1,84 @@
+@import './PageCommon.css';
+
+
+/* Main wrapper */
+.howitworks-wrap {
+  max-width: 1100px;
+  margin: 0 auto 40px;
+  padding: 0 16px;
+}
+
+/* Grid layout */
+.howitworks-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+
+/* Comic-style card */
+.howitworks-card {
+  grid-column: span 4;
+  background: #a1a6b5;
+  border: 3px solid #111;
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+  transition: transform .08s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.howitworks-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Icon bubble */
+.howitworks-icon {
+  width: 60px;
+  height: 60px;
+  border: 3px solid #111;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: #ffd54d;
+  box-shadow: 2px 2px 0 #111;
+}
+.howitworks-icon span {
+  font-size: 28px;
+  line-height: 1;
+}
+
+/* Titles and descriptions */
+.howitworks-title {
+  font-family: 'Bangers', 'Comic Sans MS', cursive;
+  letter-spacing: .5px;
+  font-size: 22px;
+  margin: 6px 0 0;
+  text-shadow: 2px 2px 0 #a1a6b5;
+}
+
+.howitworks-desc {
+  margin: 0;
+  color: #222;
+  line-height: 1.45;
+}
+
+/* CTA buttons at the top */
+.howitworks-cta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Footer note */
+.howitworks-footer-note {
+  margin-top: 22px;
+  text-align: center;
+  font-weight: 700;
+  border: 2px dashed #111;
+  border-radius: 12px;
+  background: #fffbe6;
+  padding: 10px 12px;
+}

@@ -1,0 +1,41 @@
+@import './PageCommon.css';
+
+/* csempe a képekhez */
+.thumb {
+  border: 3px solid #111;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  transition: transform .12s ease;
+  cursor: pointer;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.thumb:hover { transform: translateY(-2px); }
+
+/* lightbox */
+.lb-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1500;
+}
+.lb-box {
+  background: #fff;
+  border: 3px solid #111;
+  border-radius: 14px;
+  max-width: 90vw;
+  max-height: 90vh;
+  padding: 10px;
+}
+.lb-box img {
+  max-width: 86vw;
+  max-height: 80vh;
+  display: block;
+}

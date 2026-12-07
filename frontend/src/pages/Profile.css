@@ -1,0 +1,20 @@
+@import './PageCommon.css';
+
+.profile p {
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  row-gap: 8px;
+  column-gap: 12px;
+  align-items: baseline;
+}
+.kv dt {
+  font-weight: 700;
+}
+.kv dd {
+  margin: 0;
+}

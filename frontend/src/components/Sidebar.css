@@ -1,0 +1,44 @@
+.sidebar {
+  position: relative;
+  width: 220px;
+  min-width: 220px; /* ha lekicsinyitjuk a bongeszot, akkor is megmaradjon a sidebar szelessege*/
+  background: url('/001.png');
+  background-size:contain;
+  background-repeat:repeat-y;
+  border: 8px solid black;
+  /* sidebar tartalmat egy oszlopba rendezi */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+  color:white;
+  padding: 0px 10px;
+  overflow: hidden;   /* ne lógjon ki semmi a sidebar-ból */
+}
+
+/* fátyol */
+.sidebar::before {
+  content: '';
+  position: absolute; 
+  inset: 0; /* = top: 0; right: 0; bottom: 0; left: 0 Azt jelenti, h lefedi a sidebar teljes területét.*/
+  background-color: rgba(54, 54, 54, 0.5);
+  z-index: 0; /* Ez a réteg a leghátul van, a háttérkép fölött, de a tartalom alatt. */
+}
+
+.sidebar > * {
+  position: relative; /* Minden közvetlen gyermeke a sidebar-nak (gombok, logó stb.) a fátyol fölé kerül.*/
+  z-index: 1;
+}
+
+.sidebar .logo {
+  width: 250px;
+  margin-bottom: 30px;
+}
+
+
+.sidebar-logo:hover{
+  transform: translateY(-2px);
+  transition: transform 0.15s;
+
+}

@@ -1,0 +1,308 @@
+.page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 16px auto;
+  padding: 0 16px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+
+.page-title {
+  font-family: 'Bangers', 'Comic Sans MS', cursive;
+  font-size: 42px;
+  line-height: 1;
+  margin: 0;
+  -webkit-text-stroke: 1px #0003;
+}
+
+.page-subtitle { font-size: 16px; color: #333; }
+
+.page-card {
+  background: #a1a6b5;
+  border: 3px solid #111;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.10);
+  padding: 16px;
+}
+
+.grid { display: grid; gap: 16px; }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+
+.card {
+  background: #fff;
+  border: 3px solid #111;
+  border-radius: 14px;
+  padding: 14px;
+}
+.card-title { font-weight: 800; font-size: 20px; margin-bottom: 6px; }
+.muted { color: #555; }
+.hr { height: 3px; background: #111; margin: 8px 0; border-radius: 3px; }
+
+/* backdrop */
+.avatar-picker-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% - 180px);          /* sidebar szélesség levonása */
+  height: calc(100% - 120px);         /* header magasság levonása */
+  margin-left: 180px;                 /* sidebar offset */
+  margin-top: 120px;                  /* header offset */
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  backdrop-filter: blur(2px);
+}
+
+/* modal doboz */
+.avatar-picker-modal {
+  width: min(740px, calc(100vw - 48px));
+  max-height: min(80vh, 680px);
+  overflow: auto;
+  background: #fff;
+  border: 2px solid #111;
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.25);
+  padding: 24px 28px;
+  position: relative;
+}
+
+/* cím */
+.avatar-picker-modal h2 {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* bezáró gomb */
+.close-avatar-modal {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #111;
+  border-radius: 50%;
+  background: #fff;
+  font-weight: 900;
+  line-height: 28px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* rács az avatarokhoz */
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 24px;
+  justify-items: center;
+  align-items: center;
+  padding: 8px 4px 4px;
+}
+
+/* egy avatar */
+.avatar-option {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  padding: 0px;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.avatar-option:hover {
+  transform: translateY(-2px);
+  box-shadow:18px rgba(0,0,0,.18);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f4fa;
+
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-box {
+  flex: 1;
+  padding: 10px;
+  background-color: #c0bbbbfd;
+  overflow-y: auto;
+  padding: 0;
+  display:flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  border: 3px solid black;
+  font-weight: 700;
+  font-family: 'Bangers', 'Comic Sans MS', sans-serif;
+  border-radius: 42px;
+  font-size: 28px;
+  padding: 10px 30px;
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
+  color: #000;
+  transition: transform 0.1s;
+}
+
+/* resend gomb */
+.signup-form .btn-resend{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;       /* formon belül középre */
+  width: auto;              /* ne terüljön szét */
+  max-width: 320px;         /* opcionális felső korlát */
+  padding: 6px 14px;        /* kisebb belső margó */
+  font-size: 14px;          /* kisebb betű */
+  border-radius: 999px;     /* kapszula */
+  white-space: nowrap;      /* ne törje ketté a szöveget */
+}
+
+ 
+
+.btn-red {
+  background-color: #f12323;
+  color: black;
+}
+
+.btn-yellow {
+  background-color: #f1c40f;
+  color: black;
+}
+
+.btn-grey {
+  background: #eee;
+  color: #111;
+  border: 2px solid #111;
+
+}
+
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow:
+    inset 0 4px 0 #000,
+    0 0 0 3px #000;
+}
+
+
+
+.pw-field { position: relative; }
+.pw-field input { width: 100%; padding-right: 44px; }
+.pw-toggle {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  background: transparent; border: 0; cursor: pointer; font-size: 18px; line-height: 1;
+}
+
+.linklike {
+  background: none;
+  border: 0;
+  color: inherit;              
+  text-decoration: underline;  
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+}
+
+.linklike:hover {
+  text-decoration-thickness: 3px; 
+}
+
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding-left: 10%;
+  padding-top: 10%;
+  backdrop-filter: blur(2px);
+}
+
+.modal {
+  position: relative;              
+  background: #fff;
+  border: 2px solid #111;
+  border-radius: 14px;
+  padding: 30px 90px;
+  width: min(720px, 92vw);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+
+}
+
+.modal-close {
+  position: absolute;
+  right: 16px;
+  top: 8px;
+  background: none;
+  border: 0;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* PasswordField – minden oldalon közös */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 44px;           /* hely a szem ikonnak */
+  box-sizing: border-box;
+}
+
+.password-wrapper .toggle-visibility {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.password-wrapper .toggle-visibility svg {
+  width: 20px;
+  height: 20px;
+}
+

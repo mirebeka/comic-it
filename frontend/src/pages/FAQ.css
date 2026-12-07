@@ -1,0 +1,13 @@
+@import './PageCommon.css';
+.faq details {
+  border: 3px solid #111;
+  border-radius: 12px;
+  background: #fff;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.faq summary { cursor: pointer; font-weight: 800; }
+
+.faq summary:hover {
+  color: #d32f2f;
+}

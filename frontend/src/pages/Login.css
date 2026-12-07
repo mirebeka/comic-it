@@ -1,0 +1,169 @@
+/* ---------- Page scaffold ---------- */
+
+.login-page {
+  position: relative;                 /* a modal ehhez igazodik */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1vh;
+  color: #000;
+  margin-right: 3%;
+}
+
+.login-title {
+  font-family: 'Bangers', 'Comic Sans MS', cursive;
+  font-size: clamp(24px, 9vw, 38px);
+  color: red;
+  -webkit-text-stroke: 1px #000;
+  text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000;
+  text-align: center;
+  margin-top: 5rem;
+  margin-bottom: 8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+/* ---------- Form ---------- */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: clamp(280px, 80vw, 400px);
+}
+
+.login-form input[type="email"],
+.login-form .password-wrapper input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 2px solid #000;
+  outline: none;
+  font-family: inherit;
+}
+
+/* “Forgot my password” — ugyanaz a viselkedés, mint a T&C linknél */
+.login-forgot {
+  font-family: 'Bangers', 'Comic Sans MS', cursive;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #000;
+  text-align: center;
+  margin-top: -1rem;
+  text-decoration: underline;         /* aláhúzás, nem kék link */
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.login-forgot:hover { color: #d32f2f; }
+
+/* ---------- Reset modal (overlay + card) ---------- */
+
+/* A halvány háttér a tartalmi rész felett, a header + sidebar figyelembevételével */
+.reset-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% - 180px);          /* sidebar szélesség levonása */
+  height: calc(100% - 120px);         /* header magasság levonása */
+  margin-left: 180px;                 /* sidebar offset */
+  margin-top: 120px;                  /* header offset */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+
+/* A modal kártya */
+.reset-modal {
+  position: relative;                 /* a kis × ehhez képest lesz sarokban */
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  padding: 30px 40px;
+  width: 360px;
+  text-align: center;
+  font-family: 'Comic Neue', 'Comic Sans MS', sans-serif;
+}
+
+/* Kis “×” a jobb-felső sarokban */
+.reset-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  line-height: 26px;
+  text-align: center;
+  background: transparent;
+  border: none;
+  color: #000;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity .15s, transform .1s;
+}
+.reset-close:hover { opacity: 1; transform: scale(1.05); }
+
+.reset-modal h2 {
+  font-size: 1.3rem;
+  margin: 6px 0 10px 0;
+  color: #000;
+}
+
+.reset-modal p {
+  font-size: 0.95rem;
+  color: #333;
+  margin-bottom: 18px;
+}
+
+/* Input a modalon belül – ugyanaz a forma, mint a többi input */
+.reset-modal input {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 2px solid #000;
+  border-radius: 10px;
+  outline: none;
+  margin-bottom: 18px;
+}
+
+/* Gomb a modalban – Comic It! kapszula */
+.reset-modal button:not(.reset-close) {
+  width: 100%;
+  background: #f1c40f;
+  border: 3px solid #000;
+  border-radius: 42px;
+  font-family: 'Bangers', 'Comic Sans MS', sans-serif;
+  font-size: 20px;
+  padding: 10px 0;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.reset-modal button:not(.reset-close):hover { transform: translateY(-2px); }
+.reset-modal button:not(.reset-close):active { transform: translateY(0); }
+
+/* Visszajelzések (ha később szükséged lesz rá) */
+.reset-info,
+.reset-error {
+  border: 2px solid #111;
+  border-radius: 12px;
+  padding: 10px;
+  font-weight: 700;
+}
+.reset-info  { background: #eaffea; }
+.reset-error { background: #ffeaea; }

@@ -1,0 +1,89 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #c0bbbbfd;
+  padding: 25px 20px;
+  color: #111;
+  font-family: 'Bangers', cursive;
+}
+
+/* fő comic panel (bal szöveg, jobb kép) */
+.comic-hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  max-width: 1100px;
+  background: #a1a6b5;
+  border: 3px solid #111;
+  border-radius: 16px;
+  padding: 40px 50px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* szöveges rész */
+.comic-textbox {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;  /* középre vízszintesen */
+  justify-content: center; /* középre függőlegesen */
+  text-align: center; /* szöveg középre igazítása */
+}
+
+.comic-title-unleash {
+  font-size: 2.8rem;
+  color: #d32f2f;
+  text-shadow: 2px 2px 0 #111;
+  -webkit-text-stroke: 1px #111; /* körvonal vastagság + szín */
+  margin-bottom: 20px;
+}
+
+.comic-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.2rem;
+  color: #111;
+  margin-bottom: 30px;
+  line-height: 1.5;
+  max-width: 500px;
+}
+
+.comic-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.big-btn {
+  padding: 14px 30px;
+  font-size: 1.1rem;
+  border: 3px solid #111;
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.big-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+}
+
+/* jobb oldali kép */
+.comic-illustration img {
+  width: 240px;
+  max-width: 100%;
+  border-radius: 14px;
+  border: 3px solid #111;
+}
+
+/* alsó tagline */
+.home-bottom-text {
+  margin-top: 10px;
+  font-size: 1.4rem;
+  text-align: center;
+  color: #111;
+  font-weight: 700;
+}
